@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Kazzzzzzzz</title>
+    <style>
+        /* ====================== CSS EXISTENTE ====================== */
+        * { margin:0; padding:0; box-sizing:border-box; }
+        html, body { height:100%; font-family: Arial,sans-serif; }
+
+        .hero { height:100vh; background:url("background.jpg") center/cover no-repeat; display:flex; align-items:flex-start; justify-content:center; padding-top:60px; }
+        .content { background: rgba(0,0,0,0.6); padding:30px 35px; border-radius:18px; text-align:center; box-shadow:0 0 25px rgba(0,0,0,0.8); }
+        .gif { width:280px; margin:20px 0; transition: transform 0.5s, opacity 0.5s; }
+        .texto { margin:15px 0 20px; color: rgb(49,207,255); font-size:20px; }
+        .texto-acima-gif { color: rgb(81,112,138); font-size:38px; margin-bottom:10px; font-family: "Comic Sans MS", cursive; }
+
+        .botao { padding:14px 35px; font-size:18px; border:none; border-radius:30px; cursor:pointer; background:linear-gradient(45deg,#7bb1c7,#34405f); font-weight:bold; transition: transform 0.2s, box-shadow 0.2s; }
+        .botao:hover { transform:scale(1.1); box-shadow:0 0 20px #88cfff; }
+
+        .imagens-esquerda { position:fixed; top:50%; left:15px; transform:translateY(-50%); display:flex; flex-direction:column; gap:12px; z-index:9998; }
+        .imagens-esquerda img { width:200px; border-radius:12px; box-shadow:0 0 15px rgba(0,0,0,0.6); opacity:0.9; transition: transform 0.3s, box-shadow 0.3s; }
+        .imagens-esquerda img:hover { transform:scale(1.05); box-shadow:0 0 25px rgba(255,255,255,0.8); }
+
+        .musicas-direita { position:fixed; top:50%; right:15px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:14px; z-index:9998; }
+        .musicas-titulo { color:white; font-weight:bold; font-size:18px; font-family:"Comic Sans MS",cursive; text-shadow:1px 1px 3px rgba(0,0,0,0.7); }
+        .spotify-cover { width:160px; height:160px; border-radius:16px; overflow:hidden; box-shadow:0 0 20px rgba(0,0,0,0.7); transition: transform 0.25s; }
+        .spotify-cover img { width:100%; height:100%; object-fit:cover; }
+        .spotify-cover:hover { transform:scale(1.07); }
+
+        .amigo-container { position:fixed; bottom:15px; right:15px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; z-index:9999; }
+        .amigo { width:80px; border-radius:50%; border:3px solid white; opacity:0.8; }
+        .amigo-texto { color:white; font-weight:bold; background:rgba(0,0,0,0.6); padding:5px 10px; border-radius:12px; font-size:14px; white-space:nowrap; text-align:center; }
+        #gif-secreto { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:120px; display:none; z-index:10001; pointer-events:none; }
+        #gif-efeito4 { position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; display:none; z-index:10000; pointer-events:none; }
+        .gif-aleatorio { position:fixed; width:150px; height:150px; object-fit:cover; z-index:9999; pointer-events:none; animation:girar-pulsar 3s linear infinite; }
+        @keyframes girar-pulsar { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(180deg) scale(1.2); } 100% { transform:rotate(360deg) scale(1); } }
+
+        .animar { animation:amigoLivre 17s ease-in-out forwards; }
+        @keyframes amigoLivre { 0%{transform:translate(0,0) rotate(0deg);} 25%{transform:translate(-70vw,-40vh) rotate(360deg);} 50%{transform:translate(40vw,-70vh) rotate(720deg);} 75%{transform:translate(-50vw,40vh) rotate(1080deg);} 100%{transform:translate(0,0) rotate(1440deg);} }
+
+        .botoes-base { position:fixed; bottom:15px; left:50%; transform:translateX(-50%); display:flex; gap:15px; z-index:9999; }
+        .botao-base { padding:12px 25px; font-size:16px; font-weight:bold; color:white; text-decoration:none; border-radius:20px; background:linear-gradient(45deg,#7bb1c7,#34405f); box-shadow:0 0 15px rgba(0,0,0,0.5); transition: transform 0.2s, box-shadow 0.2s; }
+        .botao-base:hover { transform:scale(1.1); box-shadow:0 0 20px #88cfff; }
+
+        #play-musica-fundo { position:fixed; bottom:15px; left:15px; width:40px; height:40px; font-size:20px; border-radius:50%; border:none; background:rgba(255,255,255,0.2); color:white; cursor:pointer; z-index:10000; transition: background 0.2s; }
+        #play-musica-fundo:hover { background:rgba(95,121,151,0.5); }
+
+        @media (max-width:600px) {
+            .spotify-cover { width:130px; height:130px; }
+            .botao-base { padding:10px 18px; font-size:14px; }
+        }
+
+        /* ====================== NOVO CSS VÍDEO ====================== */
+        #video-base { display:none; }
+        .video-clone {
+            position: fixed;
+            width: 200px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: crescer 3s ease forwards;
+        }
+        @keyframes crescer {
+            0% { transform: scale(0.2) rotate(0deg); opacity:0; }
+            50% { transform: scale(1.2) rotate(180deg); opacity:1; }
+            100% { transform: scale(1) rotate(360deg); opacity:1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- imagens no canto esquerdo -->
+    <div class="imagens-esquerda">
+        <img src="img1.png" alt="imagem 1">
+        <img src="img2.png" alt="imagem 2">
+    </div>
+
+    <!-- músicas no canto direito -->
+    <div class="musicas-direita">
+        <p class="musicas-titulo">Músicas :D Yay!</p>
+        <a class="spotify-cover" data-id="5jtXhXalLasolGCJRjZRmR"></a>
+        <a class="spotify-cover" data-id="5Jh7Gc5aF6leolD64pNRD5"></a>
+    </div>
+
+    <!-- amigo no canto -->
+    <div class="amigo-container" onclick="animarAmigo()">
+        <img src="amigo.png" class="amigo" title="culpado por isso" id="amigo-img">
+        <span class="amigo-texto" id="amigo-texto">Clica no Defas!</span>
+        <img src="segredo.gif" id="gif-secreto" alt="segredo">
+    </div>
+
+    <!-- GIF efeito 4º clique permanente -->
+    <img src="efeito4.gif" id="gif-efeito4" alt="efeito4">
+
+    <!-- VÍDEO BASE (invisível) -->
+    <video id="video-base" muted autoplay loop playsinline>
+        <source src="video.mp4" type="video/mp4">
+    </video>
+
+    <section class="hero">
+        <div class="content">
+            <p class="texto-acima-gif">Porão do Kaz!!!👀</p>
+            <img src="gif.gif" class="gif" alt="gif meme" id="gif-hero">
+            <p class="texto">feito numa madrugada mal dormida</p>
+            <button class="botao" onclick="tocarSom()">NÃO CLICA ❌</button>
+        </div>
+    </section>
+
+    <!-- Áudios -->
+    <audio id="som"><source src="som.mp3" type="audio/mpeg"></audio>
+    <audio id="som-amigo"><source src="amigo.mp3" type="audio/mpeg"></audio>
+    <audio id="som-secreto"><source src="segredo.mp3" type="audio/mpeg"></audio>
+    <audio id="som-efeito4"><source src="efeito4.mp3" type="audio/mpeg"></audio>
+    <audio id="musica-fundo" loop><source src="musica.mp3" type="audio/mpeg"></audio>
+
+    <!-- botão música de fundo -->
+    <button id="play-musica-fundo" onclick="toggleMusicaFundo()">🎵</button>
+
+    <!-- botões base -->
+    <div class="botoes-base">
+        <a href="https://www.roblox.com" target="_blank" class="botao-base">Roblox</a>
+        <a href="https://www.spotify.com" target="_blank" class="botao-base">Spotify</a>
+        <a href="https://twitter.com" target="_blank" class="botao-base">Twitter</a>
+    </div>
+
+    <script>
+        const musicaFundo = document.getElementById('musica-fundo');
+        musicaFundo.volume = 0.05;
+
+        function toggleMusicaFundo() {
+            musicaFundo.paused ? musicaFundo.play() : musicaFundo.pause();
+        }
+
+        let clicou = false;
+        function tocarSom() {
+            const audio = document.getElementById("som");
+            audio.currentTime = 0;
+            audio.play();
+
+            if (!clicou) {
+                document.querySelector(".botao").innerText = "EU AVISEI 😭";
+                clicou = true;
+            }
+
+            // REDIRECIONA PARA DESCICLOPEDIA
+            window.location.href = "https://desciclopedia.org/wiki/Skull_Trumpet";
+        }
+
+        let cliquesAmigo = 0;
+        let amigoBloqueado = false;
+        let gerandoGIFs = false;
+
+        function animarAmigo() {
+            if (amigoBloqueado) return;
+
+            const amigo = document.querySelector(".amigo-container");
+            const amigoImg = document.getElementById("amigo-img");
+            const amigoTexto = document.getElementById("amigo-texto");
+            const somAmigo = document.getElementById("som-amigo");
+            const somSecreto = document.getElementById("som-secreto");
+            const gifSecreto = document.getElementById("gif-secreto");
+            const somEfeito4 = document.getElementById("som-efeito4");
+            const gifEfeito4 = document.getElementById("gif-efeito4");
+            const gifHero = document.getElementById("gif-hero");
+            const imgsEsquerda = document.querySelectorAll(".imagens-esquerda img");
+
+            cliquesAmigo++;
+
+            // 4º clique permanente
+            if (cliquesAmigo === 4) {
+                amigoBloqueado = true;
+                amigoImg.src = "amigo2.png";
+                amigoTexto.innerText = "Fim do Defas 😎";
+
+                somEfeito4.currentTime = 0;
+                somEfeito4.play();
+                gifEfeito4.style.display = "block";
+
+                if (gifHero) gifHero.src = "novo.gif";
+                if (imgsEsquerda[0]) imgsEsquerda[0].src = "novo1.gif";
+                if (imgsEsquerda[1]) imgsEsquerda[1].src = "novo2.gif";
+
+                // TROCA O BACKGROUND
+                document.querySelector(".hero").style.background = "url('novo-background.jpg') center/cover no-repeat";
+
+                const textos = document.querySelectorAll(".texto, .texto-acima-gif, .musicas-titulo, .amigo-texto");
+                textos.forEach(el => {
+                    el.style.background = "linear-gradient(45deg, orange, yellow)";
+                    el.style.webkitBackgroundClip = "text";
+                    el.style.webkitTextFillColor = "transparent";
+                });
+
+                const botoes = document.querySelectorAll(".botao, .botao-base");
+                botoes.forEach(el => {
+                    el.style.background = "linear-gradient(45deg, orange, yellow)";
+                    el.style.color = "black";
+                });
+
+                if (!gerandoGIFs) {
+                    gerandoGIFs = true;
+                    gerarGIFsAleatorios();
+                    gerarVideosAleatorios();
+                }
+
+                return;
+            }
+
+            // 3º clique
+            if (cliquesAmigo === 3) {
+                amigo.classList.remove("animar");
+                somSecreto.currentTime = 0;
+                somSecreto.play();
+                gifSecreto.style.display = "block";
+                amigoTexto.innerText = "BOO! 😱";
+
+                setTimeout(() => {
+                    gifSecreto.style.display = "none";
+                    amigoTexto.innerText = "Clica no Defas!";
+                }, 4000);
+                return;
+            }
+
+            somAmigo.currentTime = 0;
+            somAmigo.play();
+
+            if (!amigo.classList.contains("animar")) {
+                amigo.classList.add("animar");
+                setTimeout(() => amigo.classList.remove("animar"), 17000);
+            }
+        }
+
+        function gerarGIFsAleatorios() {
+            setInterval(() => {
+                const gif = document.createElement("img");
+                gif.src = "efeito4.gif";
+                gif.className = "gif-aleatorio";
+                gif.style.top = Math.random() * (window.innerHeight - 200) + "px";
+                gif.style.left = Math.random() * (window.innerWidth - 200) + "px";
+                document.body.appendChild(gif);
+                setTimeout(() => gif.remove(), 5000 + Math.random() * 2000);
+            }, 1000);
+        }
+
+        function gerarVideosAleatorios() {
+            setInterval(() => {
+                const base = document.getElementById("video-base");
+                const video = base.cloneNode(true);
+                video.classList.add("video-clone");
+                video.removeAttribute("id");
+                video.style.top = Math.random() * (window.innerHeight - 200) + "px";
+                video.style.left = Math.random() * (window.innerWidth - 200) + "px";
+                document.body.appendChild(video);
+                video.play();
+                setTimeout(() => video.remove(), 8000);
+            }, 1200);
+        }
+
+        document.querySelectorAll('.spotify-cover').forEach(el => {
+            const id = el.dataset.id;
+            fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/track/${id}`)
+                .then(res => res.json())
+                .then(data => {
+                    el.href = `https://open.spotify.com/track/${id}`;
+                    el.target = "_blank";
+                    const img = document.createElement("img");
+                    img.src = data.thumbnail_url;
+                    img.alt = data.title;
+                    el.appendChild(img);
+                });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { height:100%; font-family: Arial,sans-serif; }
+
+/* HERO */
+.hero { height:100vh; background:url("background.jpg") center/cover no-repeat; display:flex; align-items:flex-start; justify-content:center; padding-top:60px; }
+.content { background: rgba(0,0,0,0.6); padding:30px 35px; border-radius:18px; text-align:center; box-shadow:0 0 25px rgba(0,0,0,0.8); }
+.gif { width:280px; margin:20px 0; transition: transform 0.5s, opacity 0.5s; }
+.texto { margin:15px 0 20px; color: rgb(49,207,255); font-size:20px; }
+.texto-acima-gif { color: rgb(81,112,138); font-size:38px; margin-bottom:10px; font-family: "Comic Sans MS", cursive; }
+
+/* BOTÃO */
+.botao { padding:14px 35px; font-size:18px; border:none; border-radius:30px; cursor:pointer; background:linear-gradient(45deg,#7bb1c7,#34405f); font-weight:bold; transition: transform 0.2s, box-shadow 0.2s; }
+.botao:hover { transform:scale(1.1); box-shadow:0 0 20px #88cfff; }
+
+/* IMAGENS ESQUERDA */
+.imagens-esquerda { position:fixed; top:50%; left:15px; transform:translateY(-50%); display:flex; flex-direction:column; gap:12px; z-index:9998; }
+.imagens-esquerda img { width:200px; border-radius:12px; box-shadow:0 0 15px rgba(0,0,0,0.6); opacity:0.9; transition: transform 0.3s, box-shadow 0.3s; }
+.imagens-esquerda img:hover { transform:scale(1.05); box-shadow:0 0 25px rgba(255,255,255,0.8); }
+
+/* MÚSICAS */
+.musicas-direita { position:fixed; top:50%; right:15px; transform:translateY(-50%); display:flex; flex-direction:column; align-items:center; gap:14px; z-index:9998; }
+.musicas-titulo { color:white; font-weight:bold; font-size:18px; font-family:"Comic Sans MS",cursive; text-shadow:1px 1px 3px rgba(0,0,0,0.7); }
+.spotify-cover { width:160px; height:160px; border-radius:16px; overflow:hidden; box-shadow:0 0 20px rgba(0,0,0,0.7); transition: transform 0.25s; }
+.spotify-cover img { width:100%; height:100%; object-fit:cover; }
+.spotify-cover:hover { transform:scale(1.07); }
+
+/* AMIGO */
+.amigo-container { position:fixed; bottom:15px; right:15px; display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; z-index:9999; }
+.amigo { width:80px; border-radius:50%; border:3px solid white; opacity:0.8; }
+.amigo-texto { color:white; font-weight:bold; background:rgba(0,0,0,0.6); padding:5px 10px; border-radius:12px; font-size:14px; white-space:nowrap; text-align:center; }
+#gif-secreto { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:120px; display:none; z-index:10001; pointer-events:none; }
+#gif-efeito4 { position:fixed; top:0; left:0; width:100%; height:100%; object-fit:cover; display:none; z-index:10000; pointer-events:none; }
+.gif-aleatorio { position:fixed; width:150px; height:150px; object-fit:cover; z-index:9999; pointer-events:none; animation:girar-pulsar 3s linear infinite; }
+@keyframes girar-pulsar { 0% { transform:rotate(0deg) scale(1); } 50% { transform:rotate(180deg) scale(1.2); } 100% { transform:rotate(360deg) scale(1); } }
+
+/* ANIMAÇÃO AMIGO */
+.animar { animation:amigoLivre 17s ease-in-out forwards; }
+@keyframes amigoLivre { 0%{transform:translate(0,0) rotate(0deg);} 25%{transform:translate(-70vw,-40vh) rotate(360deg);} 50%{transform:translate(40vw,-70vh) rotate(720deg);} 75%{transform:translate(-50vw,40vh) rotate(1080deg);} 100%{transform:translate(0,0) rotate(1440deg);} }
+
+/* BOTÕES BASE */
+.botoes-base { position:fixed; bottom:15px; left:50%; transform:translateX(-50%); display:flex; gap:15px; z-index:9999; }
+.botao-base { padding:12px 25px; font-size:16px; font-weight:bold; color:white; text-decoration:none; border-radius:20px; background:linear-gradient(45deg,#7bb1c7,#34405f); box-shadow:0 0 15px rgba(0,0,0,0.5); transition: transform 0.2s, box-shadow 0.2s; }
+.botao-base:hover { transform:scale(1.1); box-shadow:0 0 20px #88cfff; }
+
+/* BOTÃO MÚSICA */
+#play-musica-fundo { position:fixed; bottom:15px; left:15px; width:40px; height:40px; font-size:20px; border-radius:50%; border:none; background:rgba(255,255,255,0.2); color:white; cursor:pointer; z-index:10000; transition: background 0.2s; }
+#play-musica-fundo:hover { background:rgba(95,121,151,0.5); }
+
+/* MOBILE */
+@media (max-width:600px) {
+    .spotify-cover { width:130px; height:130px; }
+    .botao-base { padding:10px 18px; font-size:14px; }
+}
